@@ -1,0 +1,50 @@
+# LiteCD 配置文件示例
+# 复制此文件为 litecd.yaml 并根据实际情况修改
+
+project:
+  # 项目名称
+  name: my-web-app
+  
+  # 项目根目录（相对于配置文件所在目录）
+  root: ./
+  
+  # 构建命令
+  # 支持的命令示例:
+  # - npm run build
+  # - yarn build
+  # - pnpm build
+  # - npm run build:prod
+  build_command: npm run build
+  
+  # 构建输出目录（相对于项目根目录）
+  build_output: dist
+  
+  # 打包格式: tar.gz 或 zip
+  package_format: tar.gz
+
+# 部署目标列表
+deployment:
+  # 生产环境部署
+  - name: production
+    # 服务器地址 (user@host)
+    server: user@example.com
+    # SSH 端口
+    port: 22
+    # 远程部署路径
+    remote_path: /var/www/my-app
+    # Nginx 配置文件路径
+    nginx_config: /etc/nginx/sites-available/my-app
+    # 是否在部署后重启 Nginx
+    restart_nginx: true
+    # 私钥路径（可选，如果不指定则使用默认位置 ~/.ssh/id_rsa）
+    private_key_path: ~/.ssh/id_rsa
+
+  # 测试环境部署（可选）
+  - name: staging
+    server: user@staging.example.com
+    port: 22
+    remote_path: /var/www/my-app-staging
+    nginx_config: /etc/nginx/sites-available/my-app-staging
+    restart_nginx: true
+    private_key_path: ~/.ssh/id_rsa
+

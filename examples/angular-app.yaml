@@ -1,0 +1,18 @@
+# LiteCD 配置示例 - Angular 应用
+
+project:
+  name: angular-app
+  root: ./
+  build_command: npm install && npm run build -- --prod
+  build_output: dist/angular-app
+  package_format: tar.gz
+
+deployment:
+  - name: production
+    server: user@example.com
+    port: 22
+    remote_path: /var/www/angular-app
+    nginx_config: /etc/nginx/sites-available/angular-app
+    restart_nginx: true
+    private_key_path: ~/.ssh/id_rsa
+

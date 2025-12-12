@@ -1,0 +1,26 @@
+# LiteCD 配置示例 - React 应用
+
+project:
+  name: react-app
+  root: ./
+  build_command: npm install && npm run build
+  build_output: build
+  package_format: tar.gz
+
+deployment:
+  - name: production
+    server: user@example.com
+    port: 22
+    remote_path: /var/www/react-app
+    nginx_config: /etc/nginx/sites-available/react-app
+    restart_nginx: true
+    private_key_path: ~/.ssh/id_rsa
+
+  - name: staging
+    server: user@staging.example.com
+    port: 22
+    remote_path: /var/www/react-app-staging
+    nginx_config: /etc/nginx/sites-available/react-app-staging
+    restart_nginx: true
+    private_key_path: ~/.ssh/id_rsa
+

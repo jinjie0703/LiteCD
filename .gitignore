@@ -1,0 +1,41 @@
+# 构建产物
+litecd
+litecd.exe
+litecd-*
+
+# 依赖
+vendor/
+go.sum
+
+# 配置文件（不提交实际配置）
+litecd.yaml
+!litecd.example.yaml
+
+# 打包文件
+*.tar.gz
+*.zip
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+.DS_Store
+
+# 日志
+*.log
+
+# 临时文件
+tmp/
+temp/
+.tmp/
+
+# 操作系统
+.DS_Store
+Thumbs.db
+
+# 测试覆盖率
+coverage.out
+coverage.html
+

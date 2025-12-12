@@ -1,0 +1,18 @@
+# LiteCD 配置示例 - Vue.js 应用
+
+project:
+  name: vue-app
+  root: ./
+  build_command: npm install && npm run build
+  build_output: dist
+  package_format: tar.gz
+
+deployment:
+  - name: production
+    server: user@example.com
+    port: 22
+    remote_path: /var/www/vue-app
+    nginx_config: /etc/nginx/sites-available/vue-app
+    restart_nginx: true
+    private_key_path: ~/.ssh/id_rsa
+
